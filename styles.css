@@ -1,0 +1,323 @@
+:root {
+  --cream: #fdf8f0;
+  --ink: #3a2f24;
+  --muted: #8d8172;
+  --accent: #ff7a59;
+  --accent-deep: #ef6444;
+  --teal: #2eb8a4;
+  --amber: #f5a623;
+  --card: #ffffff;
+  --shadow: 0 18px 40px rgba(120, 90, 58, 0.16);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.shell {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ---------- hud ---------- */
+
+.hud {
+  position: absolute;
+  inset: 0;
+  padding: max(12px, env(safe-area-inset-top)) 14px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-left,
+.hud-right { min-width: 92px; }
+
+.hud-right { text-align: right; }
+
+.hud-label {
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.hud-score {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.hud-mid {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.mult {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 2px 8px rgba(120, 90, 58, 0.10);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.mult.is-hot {
+  color: #fff;
+  background: linear-gradient(120deg, var(--accent), var(--amber));
+  transform: scale(1.06);
+  box-shadow: 0 6px 16px rgba(255, 122, 89, 0.32);
+}
+
+.hud-best {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.hud-best b {
+  color: var(--ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.hud-btn {
+  pointer-events: auto;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 8px rgba(120, 90, 58, 0.10);
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-family: inherit;
+}
+
+.hud-btn:active { transform: scale(0.95); }
+
+/* ---------- screens ---------- */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(253, 248, 240, 0.72);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  pointer-events: none;
+  animation: fade 0.2s ease;
+}
+
+.screen[hidden] { display: none; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.panel {
+  width: min(380px, 100%);
+  background: var(--card);
+  border-radius: 26px;
+  padding: 26px 22px 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: rise 0.26s cubic-bezier(0.2, 1.1, 0.4, 1);
+}
+
+@keyframes rise {
+  from { transform: translateY(14px) scale(0.97); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -0.8px;
+  font-weight: 800;
+}
+
+.panel h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+
+.tag {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.hints {
+  list-style: none;
+  margin: 18px 0 20px;
+  padding: 0;
+  text-align: left;
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+  color: #4d4136;
+}
+
+.hints li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.dot-hero { background: var(--teal); }
+.dot-block { background: var(--accent); border-radius: 4px; }
+.dot-orb { background: var(--amber); }
+
+.cta {
+  margin-top: 4px;
+  padding: 15px 20px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.2px;
+  box-shadow: 0 12px 24px rgba(255, 122, 89, 0.30);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+.best-line {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.best-line b {
+  color: var(--ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0 18px;
+}
+
+.result > div {
+  background: #fbf4e9;
+  border-radius: 16px;
+  padding: 12px 6px;
+}
+
+.result span {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.result strong {
+  font-size: 26px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  pointer-events: auto;
+  width: 100%;
+  height: 48px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(255, 122, 89, 0.26);
+}
+
+.btn-ghost {
+  background: #fbf4e9;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.btn:active { transform: translateY(1px); }
+
+/* wider screens: keep the action readable */
+
+@media (min-width: 720px) {
+  .hud { padding: 18px 22px 0; }
+  .hud-score { font-size: 42px; }
+  .panel { padding: 30px 28px 26px; }
+  .panel h1 { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
