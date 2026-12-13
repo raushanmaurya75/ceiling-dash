@@ -695,7 +695,10 @@
         world.orbs.push({ x: p.x + 30, y: p.y, r: H * 0.028, taken: false, missed: false, phase: 0 });
       },
       kill: function () { die(); },
-      setSpeed: function (v) { world.speed = H * v; }
+      setSpeed: function (v) { world.speed = H * v; },
+      obs: function () { return world.obstacles.map(function (o) { return { x: Math.round(o.x), side: o.side, w: Math.round(o.w), h: Math.round(o.h) }; }); },
+      orbsAt: function () { return world.orbs.map(function (o) { return { x: Math.round(o.x), y: Math.round(o.y) }; }); },
+      spawnAt: function (x, side) { pushObstacle(x, side || 0, H * 0.2, H * 0.45); }
     };
   }
 })();
