@@ -38,7 +38,7 @@ Or just open `index.html` in a browser.
 
 No frameworks, no build step, no network requests: every visual is drawn on canvas
 and every sound is synthesised with the Web Audio API, so the whole game is about
-25 KB and starts instantly. The best score and the sound preference live in
+about 30 KB and starts instantly. The best score and the sound preference live in
 `localStorage`.
 
 ## Controls
