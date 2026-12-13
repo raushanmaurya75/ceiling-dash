@@ -191,8 +191,10 @@
     world.orbs.push({ x: x, y: y, r: H * 0.028, taken: false, missed: false, phase: Math.random() * 6.28 });
   }
 
+  /* Time between blocks starts near a second and tightens as the run goes on. */
   function gap() {
-    return Math.max(H * 0.62, world.speed * 0.58) + rand(0, H * 0.18);
+    var pace = 0.95 - 0.3 * clamp(world.t / 60, 0, 1);
+    return Math.max(H * 0.5, world.speed * pace) + rand(0, H * 0.12);
   }
 
   function spawn() {
