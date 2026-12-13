@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#fdf8f0" />
+<meta name="description" content="Ceiling Dash - a one-tap arcade game. Tap to flip between the floor and the ceiling, dodge the blocks, collect the orbs and keep your streak alive." />
+<title>Ceiling Dash</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fdf8f0'/%3E%3Crect y='0' width='64' height='8' rx='4' fill='%23efe0c9'/%3E%3Crect y='56' width='64' height='8' rx='4' fill='%23efe0c9'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%232eb8a4'/%3E%3Ccircle cx='35' cy='29' r='2.6' fill='%23ffffff'/%3E%3Ccircle cx='35' cy='36' r='2.6' fill='%23ffffff'/%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="shell">
+  <canvas id="game" aria-label="Ceiling Dash game area"></canvas>
+
+  <div class="hud">
+    <div class="hud-left">
+      <div class="hud-label">Score</div>
+      <div class="hud-score" id="score">0</div>
+    </div>
+    <div class="hud-mid">
+      <div class="mult" id="multWrap"><span id="mult">&times;1</span></div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-best">Best <b id="best">0</b></div>
+      <div class="hud-buttons">
+        <button id="soundBtn" class="hud-btn" type="button" aria-label="Mute sound">&#128266;</button>
+        <button id="pauseBtn" class="hud-btn" type="button" aria-label="Pause">&#10073;&#10073;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="startScreen">
+    <div class="panel">
+      <h1>Ceiling Dash</h1>
+      <p class="tag">One tap. Two walls. Keep flipping.</p>
+      <ul class="hints">
+        <li><span class="dot dot-hero"></span>Tap to flip between the floor and the ceiling</li>
+        <li><span class="dot dot-block"></span>Dodge the coral blocks</li>
+        <li><span class="dot dot-orb"></span>Grab amber orbs to grow your streak</li>
+      </ul>
+      <div class="cta">Tap to start</div>
+      <p class="best-line">Best <b id="startBest">0</b></p>
+    </div>
+  </div>
+
+  <div class="screen" id="overScreen" hidden>
+    <div class="panel">
+      <h2 id="overTitle">Nice run</h2>
+      <div class="result">
+        <div><span>Score</span><strong id="overScore">0</strong></div>
+        <div><span>Best</span><strong id="overBest">0</strong></div>
+      </div>
+      <div class="cta">Tap to play again</div>
+    </div>
+  </div>
+
+  <div class="screen" id="pauseScreen" hidden>
+    <div class="panel">
+      <h2>Paused</h2>
+      <p class="tag">Take a breath.</p>
+      <button id="resumeBtn" class="btn" type="button">Resume</button>
+      <button id="restartBtn" class="btn btn-ghost" type="button">Restart</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
