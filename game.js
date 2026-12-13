@@ -160,7 +160,8 @@
       obstacles: [],
       orbs: [],
       particles: [],
-      nextX: W * 0.85 + H * 0.35,
+      nextX: Math.max(W + H * 0.25, playerX() + H * 0.62 * 1.5),
+      firstBlock: true,
       score: 0,
       streak: 0,
       mult: 1,
@@ -201,6 +202,16 @@
     var w = H * rand(0.15, 0.24);
     var h = H * rand(0.42, 0.5);
     var used = 0;
+
+    /* the first block always hangs from the ceiling: a free first look */
+    if (world.firstBlock) {
+      world.firstBlock = false;
+      var w0 = H * 0.2;
+      pushObstacle(x, 1, w0, H * 0.44);
+      pushOrb(x + w0 * 0.5, H * 0.82);
+      world.nextX = x + w0 + gap();
+      return;
+    }
 
     if (roll < 0.34) {
       /* single block, floor */
