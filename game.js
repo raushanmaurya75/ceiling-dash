@@ -160,7 +160,7 @@
       obstacles: [],
       orbs: [],
       particles: [],
-      nextX: W * 0.9 + H * 0.5,
+      nextX: W * 0.85 + H * 0.35,
       score: 0,
       streak: 0,
       mult: 1,
@@ -298,6 +298,9 @@
 
     var dx = world.speed * dt;
 
+    /* the spawn marker scrolls with the lane */
+    world.nextX -= dx;
+
     /* spawn ahead */
     while (world.nextX < W + H * 0.6) spawn();
 
@@ -409,19 +412,19 @@
     ctx.fillStyle = g;
     ctx.fillRect(-40, -40, W + 80, H + 80);
 
-    /* soft vertical speed lines */
-    var sp = world ? world.speed / H : 0.4;
+    /* soft motion dashes drifting with the lane */
     ctx.save();
-    ctx.globalAlpha = 0.35;
-    ctx.strokeStyle = '#eadbc4';
-    ctx.lineWidth = 2;
-    var spacing = H * 0.22;
-    var off = world ? (world.t * world.speed * 0.35) % spacing : 0;
-    for (var x = -off; x < W + spacing; x += spacing) {
-      ctx.beginPath();
-      ctx.moveTo(x, H * 0.1);
-      ctx.lineTo(x, H * 0.9);
-      ctx.stroke();
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = '#f1e4d1';
+    var rowGap = H * 0.15;
+    var dashW = H * 0.1;
+    var span = dashW * 3.2;
+    var drift = world ? (world.t * world.speed * 0.55) % span : 0;
+    for (var ry = H * 0.075; ry < H; ry += rowGap) {
+      for (var rx = -drift; rx < W + span; rx += span) {
+        roundRect(ctx, rx, ry, dashW, Math.max(3, H * 0.008), 999);
+        ctx.fill();
+      }
     }
     ctx.restore();
 
